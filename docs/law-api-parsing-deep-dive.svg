@@ -1,0 +1,167 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="120" y1="80" x2="1480" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F2E9"/>
+      <stop offset="0.55" stop-color="#EEE5D8"/>
+      <stop offset="1" stop-color="#E5ECE2"/>
+    </linearGradient>
+    <linearGradient id="green2" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#195D4B"/>
+      <stop offset="1" stop-color="#0D4235"/>
+    </linearGradient>
+    <linearGradient id="soft" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFF9F1"/>
+      <stop offset="1" stop-color="#F7EFE3"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#13211C"/>
+      <stop offset="1" stop-color="#1D2E27"/>
+    </linearGradient>
+    <filter id="shadow2" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#656253" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10V0Z" fill="#195D4B"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg2)"/>
+  <circle cx="1435" cy="120" r="160" fill="#FFFFFF" fill-opacity="0.52"/>
+  <circle cx="125" cy="1040" r="220" fill="#D3E8D9" fill-opacity="0.48"/>
+
+  <text x="86" y="98" fill="#0F1720" font-size="42" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    국가법령 파싱 로직 상세 교육자료
+  </text>
+  <text x="86" y="138" fill="#5C655A" font-size="22" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="500">
+    실제 코드의 분기 순서와 필드 우선순위를 한 장에 정리한 버전
+  </text>
+
+  <rect x="72" y="176" width="1456" height="308" rx="32" fill="#FFFDF9" fill-opacity="0.88" filter="url(#shadow2)"/>
+  <text x="102" y="220" fill="#195D4B" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    A. 검색 파서 normalizeSearchPayload
+  </text>
+
+  <rect x="102" y="250" width="290" height="194" rx="22" fill="url(#ink)"/>
+  <text x="124" y="286" fill="#D8F5E7" font-size="19" font-family="Menlo, monospace">
+    <tspan x="124" dy="0">1) 루트 찾기</tspan>
+    <tspan x="124" dy="30">root.LawSearch</tspan>
+    <tspan x="124" dy="28">?? root.lawSearch</tspan>
+    <tspan x="124" dy="28">?? root</tspan>
+    <tspan x="124" dy="42">2) 배열 찾기</tspan>
+    <tspan x="124" dy="30">result.law[]</tspan>
+    <tspan x="124" dy="28">result.laws[]</tspan>
+    <tspan x="124" dy="28">result["법령"][]</tspan>
+  </text>
+
+  <path d="M404 347H470" stroke="#195D4B" stroke-width="4" marker-end="url(#arrow2)"/>
+
+  <rect x="486" y="250" width="454" height="194" rx="22" fill="#F7FBF8" stroke="#BDD6C8"/>
+  <text x="512" y="286" fill="#111827" font-size="24" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    3) 항목별 필드 추출 우선순위
+  </text>
+  <text x="512" y="324" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">title:</text>
+  <text x="584" y="324" fill="#111827" font-size="18" font-family="Menlo, monospace">법령명한글 → 법령명 → lawNameKor → LM → 법령명약칭</text>
+  <text x="512" y="356" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">ministry:</text>
+  <text x="612" y="356" fill="#111827" font-size="18" font-family="Menlo, monospace">소관부처명 → minister → 소관부처</text>
+  <text x="512" y="388" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">date:</text>
+  <text x="584" y="388" fill="#111827" font-size="18" font-family="Menlo, monospace">공포일자/시행일자 우선, 없으면 공포일/시행일</text>
+  <text x="512" y="420" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">id:</text>
+  <text x="552" y="420" fill="#111827" font-size="18" font-family="Menlo, monospace">ID → 법령ID → lawId → MST → law-index fallback</text>
+
+  <path d="M956 347H1022" stroke="#195D4B" stroke-width="4" marker-end="url(#arrow2)"/>
+
+  <rect x="1038" y="250" width="460" height="194" rx="22" fill="url(#soft)" stroke="#D9D2C7"/>
+  <text x="1064" y="286" fill="#111827" font-size="24" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    4) 정리된 결과 LawSummary
+  </text>
+  <text x="1064" y="326" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">필수 출력:</text>
+  <text x="1160" y="326" fill="#111827" font-size="18" font-family="Menlo, monospace">id, title, ministry, dates, status</text>
+  <text x="1064" y="358" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">상태 변환:</text>
+  <text x="1160" y="358" fill="#111827" font-size="18" font-family="Menlo, monospace">예정 포함 → 시행예정, 연혁 포함 → 연혁, 그 외 현행</text>
+  <text x="1064" y="390" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">주제 태깅:</text>
+  <text x="1160" y="390" fill="#111827" font-size="18" font-family="Menlo, monospace">title 에 topic 키워드가 들어가면 topicSlugs 추가</text>
+  <text x="1064" y="422" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">제목 없음:</text>
+  <text x="1160" y="422" fill="#111827" font-size="18" font-family="Menlo, monospace">undefined 처리 후 최종 filter 에서 제거</text>
+
+  <rect x="72" y="520" width="1456" height="416" rx="32" fill="#FFFDF9" fill-opacity="0.9" filter="url(#shadow2)"/>
+  <text x="102" y="564" fill="#195D4B" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    B. 상세 파서 normalizeDetailPayload
+  </text>
+
+  <rect x="102" y="594" width="360" height="302" rx="22" fill="url(#ink)"/>
+  <text x="124" y="630" fill="#D8F5E7" font-size="19" font-family="Menlo, monospace">
+    <tspan x="124" dy="0">1) 먼저 law 객체 확보</tspan>
+    <tspan x="124" dy="30">root["법령"]</tspan>
+    <tspan x="124" dy="28">?? root.law</tspan>
+    <tspan x="124" dy="28">?? root</tspan>
+    <tspan x="124" dy="44">2) 상세 핵심은 basicInfo</tspan>
+    <tspan x="124" dy="30">law["기본정보"]</tspan>
+    <tspan x="124" dy="28">?? law.basicInfo</tspan>
+    <tspan x="124" dy="44">3) nested 객체도 별도로 분리</tspan>
+    <tspan x="124" dy="30">basicInfo.소관부처</tspan>
+    <tspan x="124" dy="28">basicInfo.법종구분</tspan>
+  </text>
+
+  <path d="M474 744H542" stroke="#195D4B" stroke-width="4" marker-end="url(#arrow2)"/>
+
+  <rect x="558" y="594" width="442" height="302" rx="22" fill="#F7FBF8" stroke="#BDD6C8"/>
+  <text x="584" y="630" fill="#111827" font-size="24" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    4) 상세 필드 우선순위
+  </text>
+  <text x="584" y="668" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">title:</text>
+  <text x="656" y="668" fill="#111827" font-size="18" font-family="Menlo, monospace">기본정보.법령명_한글 → law.법령명한글 → law.법령명</text>
+  <text x="584" y="700" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">id:</text>
+  <text x="624" y="700" fill="#111827" font-size="18" font-family="Menlo, monospace">기본정보.법령ID → law.ID → law.법령ID → mst</text>
+  <text x="584" y="732" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">ministry:</text>
+  <text x="684" y="732" fill="#111827" font-size="18" font-family="Menlo, monospace">소관부처.content → 기본정보.소관부처명 → law.소관부처명</text>
+  <text x="584" y="764" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">category:</text>
+  <text x="684" y="764" fill="#111827" font-size="18" font-family="Menlo, monospace">법종구분.content → 기본정보.법종구분명 → law.법종구분</text>
+  <text x="584" y="796" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">status:</text>
+  <text x="656" y="796" fill="#111827" font-size="18" font-family="Menlo, monospace">현행연혁코드명 → 현행연혁코드 → 시행상태</text>
+  <text x="584" y="828" fill="#566156" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">summary:</text>
+  <text x="676" y="828" fill="#111827" font-size="18" font-family="Menlo, monospace">법령개요 → 제개정이유.제개정이유내용 → 제개정이유.content</text>
+  <text x="584" y="860" fill="#B15E20" font-size="17" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="700">
+    제목이 끝까지 없으면 상세 파싱 실패로 판단하고 undefined 반환
+  </text>
+
+  <path d="M1012 744H1080" stroke="#195D4B" stroke-width="4" marker-end="url(#arrow2)"/>
+
+  <rect x="1096" y="594" width="402" height="302" rx="22" fill="url(#soft)" stroke="#D9D2C7"/>
+  <text x="1122" y="630" fill="#111827" font-size="24" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    5) 최종 LawDetail 구성
+  </text>
+  <text x="1122" y="670" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">생성 필드:</text>
+  <text x="1220" y="670" fill="#111827" font-size="18" font-family="Menlo, monospace">officialTitle, sourceLink, aiSummaryPending</text>
+  <text x="1122" y="702" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">sourceLink:</text>
+  <text x="1220" y="702" fill="#111827" font-size="18" font-family="Menlo, monospace">mst 있으면 lsiSeq, 없으면 lsId</text>
+  <text x="1122" y="734" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">topicSlugs:</text>
+  <text x="1220" y="734" fill="#111827" font-size="18" font-family="Menlo, monospace">title 에 환경 키워드가 들어가면 매칭</text>
+  <text x="1122" y="766" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">relatedLaws:</text>
+  <text x="1220" y="766" fill="#111827" font-size="18" font-family="Menlo, monospace">목업 데이터에서 같은 topic 을 공유하는 법령 3개</text>
+  <text x="1122" y="798" fill="#5C655A" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">aiSummaryPending:</text>
+  <text x="1260" y="798" fill="#111827" font-size="18" font-family="Menlo, monospace">summary 없으면 true</text>
+  <text x="1122" y="846" fill="#8A5B1E" font-size="17" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="700">
+    실제 상세 응답은 구조가 깊으므로 basicInfo 와 nested content 를 먼저 의심한다
+  </text>
+
+  <rect x="72" y="972" width="1456" height="150" rx="32" fill="#FFFDF9" fill-opacity="0.92" filter="url(#shadow2)"/>
+  <text x="102" y="1016" fill="#195D4B" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    C. 실패 처리와 fallback
+  </text>
+  <rect x="102" y="1040" width="430" height="52" rx="18" fill="url(#green2)"/>
+  <text x="124" y="1073" fill="#FFFFFF" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    LAW_API_OC 없음 → 목업 데이터 반환
+  </text>
+  <rect x="556" y="1040" width="454" height="52" rx="18" fill="#FFF5E8" stroke="#E4CCAA"/>
+  <text x="578" y="1073" fill="#8A5B1E" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    외부 API 실패 → warning 과 함께 목업 fallback
+  </text>
+  <rect x="1034" y="1040" width="464" height="52" rx="18" fill="#F2F8F4" stroke="#C0D7C9"/>
+  <text x="1056" y="1073" fill="#195D4B" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    상세 파싱 실패 → getMockLawDetail 로 대체
+  </text>
+
+  <text x="104" y="1148" fill="#4C5B52" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">
+    핵심 메시지: 공공 API는 응답 구조가 일정하지 않을 수 있으므로, 한 번에 한 키만 믿지 말고 우선순위 체인으로 읽어야 안정적이다.
+  </text>
+</svg>

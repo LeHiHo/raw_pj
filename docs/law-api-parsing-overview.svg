@@ -1,0 +1,123 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="160" y1="60" x2="1450" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F2E9"/>
+      <stop offset="0.55" stop-color="#EFE6D8"/>
+      <stop offset="1" stop-color="#E6EADB"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1A6A56"/>
+      <stop offset="1" stop-color="#0D4738"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFF8EF"/>
+      <stop offset="1" stop-color="#F5EDDF"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#6A6A5A" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10V0Z" fill="#1A6A56"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1440" cy="120" r="160" fill="#FFFFFF" fill-opacity="0.55"/>
+  <circle cx="180" cy="780" r="210" fill="#D1E6D8" fill-opacity="0.5"/>
+
+  <text x="96" y="110" fill="#0F1720" font-size="42" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    국가법령 Open API 파싱 로직 한 장 정리
+  </text>
+  <text x="96" y="152" fill="#5F665C" font-size="22" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="500">
+    사용자가 검색하면 우리 서버가 공공 API를 대신 호출하고, 복잡한 원본 응답을 화면용 데이터로 정리해서 내려준다.
+  </text>
+
+  <rect x="96" y="204" width="1408" height="260" rx="34" fill="#FFFDF9" fill-opacity="0.82" filter="url(#shadow)"/>
+  <text x="126" y="248" fill="#1A6A56" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    1. 전체 흐름
+  </text>
+
+  <rect x="126" y="280" width="250" height="130" rx="24" fill="url(#sand)" stroke="#D7D3C7"/>
+  <text x="152" y="324" fill="#111827" font-size="26" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">사용자 화면</text>
+  <text x="152" y="360" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">검색창에 화학물질 입력</text>
+  <text x="152" y="388" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">상세 페이지 클릭</text>
+
+  <rect x="438" y="280" width="280" height="130" rx="24" fill="#F7FBF8" stroke="#BCD6C9"/>
+  <text x="464" y="324" fill="#111827" font-size="26" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">내부 API</text>
+  <text x="464" y="360" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">/api/laws/search</text>
+  <text x="464" y="388" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">/api/laws/:id</text>
+
+  <rect x="780" y="280" width="300" height="130" rx="24" fill="#F8F6FF" stroke="#CEC8E5"/>
+  <text x="806" y="324" fill="#111827" font-size="26" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">국가법령 Open API</text>
+  <text x="806" y="360" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">lawSearch.do</text>
+  <text x="806" y="388" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">lawService.do</text>
+
+  <rect x="1142" y="280" width="332" height="130" rx="24" fill="#F2FBF7" stroke="#B9D7C8"/>
+  <text x="1168" y="324" fill="#111827" font-size="26" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">정규화된 응답</text>
+  <text x="1168" y="360" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">LawSummary / LawDetail</text>
+  <text x="1168" y="388" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">카드와 상세 화면에 표시</text>
+
+  <path d="M376 345H428" stroke="#1A6A56" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M718 345H770" stroke="#1A6A56" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M1080 345H1132" stroke="#1A6A56" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="96" y="500" width="668" height="316" rx="34" fill="#FFFDF9" fill-opacity="0.88" filter="url(#shadow)"/>
+  <text x="126" y="544" fill="#1A6A56" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    2. 검색 응답 파싱
+  </text>
+  <text x="126" y="584" fill="#111827" font-size="24" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    원본 응답 예시
+  </text>
+  <rect x="126" y="606" width="286" height="170" rx="22" fill="#15231E"/>
+  <text x="146" y="638" fill="#D8F5E7" font-size="18" font-family="Menlo, monospace">
+    <tspan x="146" dy="0">LawSearch.law[]</tspan>
+    <tspan x="146" dy="28">{</tspan>
+    <tspan x="162" dy="26">법령명한글</tspan>
+    <tspan x="162" dy="26">소관부처명</tspan>
+    <tspan x="162" dy="26">공포일자</tspan>
+    <tspan x="162" dy="26">시행일자</tspan>
+    <tspan x="162" dy="26">법령ID / MST</tspan>
+    <tspan x="146" dy="26">}</tspan>
+  </text>
+  <path d="M428 690H504" stroke="#1A6A56" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="520" y="606" width="214" height="170" rx="22" fill="#F6FAF8" stroke="#C7D7D0"/>
+  <text x="544" y="640" fill="#111827" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">우리 서비스용으로 변환</text>
+  <text x="544" y="680" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">title</text>
+  <text x="544" y="708" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">ministry</text>
+  <text x="544" y="736" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">effectiveDate</text>
+  <text x="544" y="764" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">status / sourceLink</text>
+
+  <rect x="796" y="500" width="708" height="316" rx="34" fill="#FFFDF9" fill-opacity="0.88" filter="url(#shadow)"/>
+  <text x="826" y="544" fill="#1A6A56" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    3. 상세 응답 파싱
+  </text>
+  <text x="826" y="584" fill="#111827" font-size="24" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">
+    중요한 포인트: 상세는 기본정보 안쪽을 읽는다
+  </text>
+  <rect x="826" y="606" width="312" height="170" rx="22" fill="#15231E"/>
+  <text x="848" y="638" fill="#D8F5E7" font-size="18" font-family="Menlo, monospace">
+    <tspan x="848" dy="0">법령.기본정보</tspan>
+    <tspan x="848" dy="28">법령명_한글</tspan>
+    <tspan x="848" dy="26">법령ID</tspan>
+    <tspan x="848" dy="26">소관부처.content</tspan>
+    <tspan x="848" dy="26">법종구분.content</tspan>
+    <tspan x="848" dy="26">공포일자 / 시행일자</tspan>
+  </text>
+  <path d="M1154 690H1228" stroke="#1A6A56" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="1244" y="606" width="230" height="170" rx="22" fill="#F6FAF8" stroke="#C7D7D0"/>
+  <text x="1268" y="640" fill="#111827" font-size="20" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="800">LawDetail 생성</text>
+  <text x="1268" y="680" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">officialTitle</text>
+  <text x="1268" y="708" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">category</text>
+  <text x="1268" y="736" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">summary</text>
+  <text x="1268" y="764" fill="#5F665C" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif">relatedLaws</text>
+
+  <rect x="104" y="832" width="550" height="42" rx="21" fill="url(#green)"/>
+  <text x="126" y="859" fill="#FFFFFF" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="700">
+    포인트: 공공 API 원본을 그대로 쓰지 말고, 화면에서 쓰는 형태로 한 번 정리해서 넘긴다.
+  </text>
+
+  <rect x="694" y="832" width="810" height="42" rx="21" fill="#FFF5E9" stroke="#E2CFAA"/>
+  <text x="716" y="859" fill="#8A5B1E" font-size="18" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-weight="700">
+    실패 시에는 fromMock=true 로 목업 데이터를 내려 UI가 깨지지 않게 만든다.
+  </text>
+</svg>
